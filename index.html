@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Najwa ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Consolas, monospace;
+}
+
+body{
+    background:#000;
+    color:#00ff99;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.box{
+    width:90%;
+    max-width:760px;
+    background:rgba(0,0,0,.82);
+    border:2px solid #00ff99;
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0 0 30px #00ff99;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+#typing{
+    white-space:pre-wrap;
+    line-height:1.7;
+    min-height:300px;
+    font-size:17px;
+}
+
+button{
+    display:none;
+    margin:25px auto;
+    padding:12px 30px;
+    border:none;
+    border-radius:8px;
+    background:#00ff99;
+    color:#000;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#msg{
+    display:none;
+    text-align:center;
+    font-size:24px;
+    color:#fff;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="box">
+
+<h2>🔐 FRIENDSHIP RECOVERY SYSTEM</h2>
+
+<div id="typing"></div>
+
+<button onclick="recover()">Forgive Me, Najwa ❤️</button>
+
+<div id="msg">
+❤️ CONNECTION RESTORED ❤️
+<br><br>
+Thank you, Najwa.
+<br>
+You mean a lot to me.
+🌸
+</div>
+
+</div>
+
+<script>
+
+// Matrix Background
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+const letters="01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const fontSize=16;
+const columns=canvas.width/fontSize;
+const drops=[];
+
+for(let x=0;x<columns;x++) drops[x]=1;
+
+function draw(){
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#00ff99";
+ctx.font=fontSize+"px monospace";
+
+for(let i=0;i<drops.length;i++){
+let text=letters[Math.floor(Math.random()*letters.length)];
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+if(drops[i]*fontSize>canvas.height && Math.random()>0.975)
+drops[i]=0;
+
+drops[i]++;
+}
+}
+setInterval(draw,35);
+
+// Typing
+const message=`> Booting Friendship OS...
+
+Scanning heart...
+████████████ 100%
+
+Target Found:
+Najwa ❤️
+
+Status:
+Friendship Detected ✔
+
+Current Issue:
+Bestie is upset...
+
+Trying to repair...
+
+SUCCESS
+
+Dear Najwa,
+
+I'm truly sorry.
+
+If my words or actions hurt you,
+please know it was never my intention.
+
+You are one of the most valuable people in my life.
+
+No ego.
+No excuses.
+
+Just one honest sentence...
+
+"I'm really sorry."
+
+If your heart allows,
+please forgive me.
+
+— Ahmed 🌸`;
+
+let i=0;
+
+function type(){
+if(i<message.length){
+document.getElementById("typing").innerHTML+=message.charAt(i);
+i++;
+setTimeout(type,30);
+}else{
+document.querySelector("button").style.display="block";
+}
+}
+type();
+
+function recover(){
+document.getElementById("msg").style.display="block";
+}
+</script>
+
+</body>
+</html>
